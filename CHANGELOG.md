@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.4.3]
+
+### Improvements
+- Feedback emails now include the application name, iOS/Android version, device model, app version and build, matching minimo_video.
+- Copy the support address if the mail app cannot be opened.
+
+### Technical updates
+- Bumped the app version to 1.4.3 (build 41), including iOS project settings.
+
 ## [1.4.2]
 
 ### Technical updates
