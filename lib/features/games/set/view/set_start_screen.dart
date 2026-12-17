@@ -1,5 +1,5 @@
 import 'package:board_buddy/features/games/set/bloc/set_bloc.dart';
-import 'package:board_buddy/generated/l10n.dart';
+import 'package:board_buddy/l10n/l10n.dart';
 import 'package:board_buddy/shared/models/player_model.dart';
 import 'package:board_buddy/config/theme/app_theme.dart';
 import 'package:board_buddy/config/constants/app_constants.dart';
@@ -8,7 +8,7 @@ import 'package:board_buddy/shared/widgets/ui/animated_snackbar.dart';
 import 'package:board_buddy/shared/widgets/ui/bottom_game_widget.dart';
 import 'package:board_buddy/shared/widgets/ui/custom_app_bar.dart';
 import 'package:board_buddy/shared/widgets/ui/modal_window_widget.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:not_static_icons/not_static_icons.dart';
 import 'package:use_scramble/use_scramble.dart';

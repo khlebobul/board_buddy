@@ -1,9 +1,9 @@
 import 'dart:convert';
 import 'package:bloc/bloc.dart';
-import 'package:board_buddy/generated/l10n.dart';
+import 'package:board_buddy/shared/services/language_service.dart';
 import 'package:board_buddy/shared/models/player_model.dart';
 import 'package:board_buddy/shared/services/database_service.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 part 'common_counter_event.dart';
 part 'common_counter_state.dart';
@@ -39,7 +39,7 @@ class CommonCounterBloc extends Bloc<CommonCounterEvent, CommonCounterState> {
   ) {
     emit(CommonCounterStartScreenState(
       players: [],
-      selectedMode: S.current.multiplayer,
+      selectedMode: LanguageService.strings.multiplayer,
       isSinglePlayer: false,
       hasSavedGame: false,
     ));
@@ -55,8 +55,8 @@ class CommonCounterBloc extends Bloc<CommonCounterEvent, CommonCounterState> {
     if (state is CommonCounterStartScreenState) {
       final currentState = state as CommonCounterStartScreenState;
       final lowerCaseMode = event.mode.toLowerCase();
-      final isSinglePlayer = lowerCaseMode.contains(S.current.singleplayer) ||
-          lowerCaseMode == S.current.singleplayer;
+      final isSinglePlayer = lowerCaseMode.contains(LanguageService.strings.singleplayer) ||
+          lowerCaseMode == LanguageService.strings.singleplayer;
 
       emit(currentState.copyWith(
         selectedMode: event.mode,
@@ -198,7 +198,7 @@ class CommonCounterBloc extends Bloc<CommonCounterEvent, CommonCounterState> {
 
       emit(CommonCounterGameState(
         players: players,
-        isSinglePlayer: session['game_mode'] == S.current.singleplayer,
+        isSinglePlayer: session['game_mode'] == LanguageService.strings.singleplayer,
         history: history,
         redoHistory: [],
         timerSinglePlayer: timerSinglePlayer,
@@ -262,8 +262,8 @@ class CommonCounterBloc extends Bloc<CommonCounterEvent, CommonCounterState> {
           gameType: 'common_counter',
           scoreLimit: 0, // Common counter doesn't have a score limit
           gameMode: gameState.isSinglePlayer
-              ? S.current.singleplayer
-              : S.current.multiplayer,
+              ? LanguageService.strings.singleplayer
+              : LanguageService.strings.multiplayer,
           players: gameState.players,
           playerScoreHistory: playerScoreHistory,
           customData: customData,
@@ -599,8 +599,8 @@ class CommonCounterBloc extends Bloc<CommonCounterEvent, CommonCounterState> {
           gameType: 'common_counter',
           scoreLimit: 0,
           gameMode: gameState.isSinglePlayer
-              ? S.current.singleplayer
-              : S.current.multiplayer,
+              ? LanguageService.strings.singleplayer
+              : LanguageService.strings.multiplayer,
           players: gameState.players,
           playerScoreHistory: playerScoreHistory,
           customData: customData,

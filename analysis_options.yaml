@@ -4,7 +4,6 @@ analyzer:
   exclude:
     - build/**
     - .dart_tool/**
-    - lib/generated/**
     - android/**
     - ios/**
   errors:

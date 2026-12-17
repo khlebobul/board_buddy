@@ -1,8 +1,5 @@
-import 'package:cupertino_ui/cupertino_ui.dart' as cupertino_ui;
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart' as material_ui;
+import 'package:material_ui/material_ui.dart';
 // ignore: depend_on_referenced_packages
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -56,18 +53,12 @@ Future<void> _pumpAlert(WidgetTester tester, UpgradeDialogStyle style) async {
     MaterialApp(
       locale: const Locale('en'),
       supportedLocales: const [Locale('en')],
-      localizationsDelegates: const [
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        material_ui.GlobalMaterialLocalizations.delegate,
-        cupertino_ui.GlobalCupertinoLocalizations.delegate,
-      ],
-      home: material_ui.Theme(
-        data: material_ui.ThemeData(
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      home: Theme(
+        data: ThemeData(
           useMaterial3: true,
           fontFamily: 'RobotoMono',
-          colorScheme: const material_ui.ColorScheme.light(
+          colorScheme: const ColorScheme.light(
             primary: Color(0xff202020),
             onPrimary: Color(0xffF1F1F1),
             surface: Color(0xffF1F1F1),

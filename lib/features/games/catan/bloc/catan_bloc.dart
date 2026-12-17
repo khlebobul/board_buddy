@@ -1,8 +1,8 @@
 import 'package:bloc/bloc.dart';
-import 'package:board_buddy/generated/l10n.dart';
+import 'package:board_buddy/shared/services/language_service.dart';
 import 'package:board_buddy/shared/models/player_model.dart';
 import 'package:board_buddy/shared/services/database_service.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 part 'catan_event.dart';
 part 'catan_state.dart';
@@ -40,7 +40,7 @@ class CatanBloc extends Bloc<CatanEvent, CatanState> {
   ) {
     emit(CatanStartScreenState(
       players: [],
-      selectedMode: S.current.highestScoreWins,
+      selectedMode: LanguageService.strings.highestScoreWins,
       scoreLimit: 10,
     ));
     add(CheckSavedGame());

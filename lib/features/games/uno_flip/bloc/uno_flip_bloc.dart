@@ -1,8 +1,8 @@
 import 'package:bloc/bloc.dart';
-import 'package:board_buddy/generated/l10n.dart';
+import 'package:board_buddy/shared/services/language_service.dart';
 import 'package:board_buddy/shared/models/player_model.dart';
 import 'package:board_buddy/shared/services/database_service.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 part 'uno_flip_event.dart';
 part 'uno_flip_state.dart';
@@ -43,7 +43,7 @@ class UnoFlipBloc extends Bloc<UnoFlipEvent, UnoFlipState> {
   ) {
     emit(UnoFlipStartScreenState(
       players: [],
-      selectedMode: S.current.highestScoreWins,
+      selectedMode: LanguageService.strings.highestScoreWins,
       scoreLimit: 500,
     ));
 
@@ -351,8 +351,8 @@ class UnoFlipBloc extends Bloc<UnoFlipEvent, UnoFlipState> {
       final currentState = state as UnoFlipGameState;
       bool gameEnded = false;
 
-      if (currentState.gameMode == S.current.highestScoreWins ||
-          currentState.gameMode == S.current.lowestScoreWins) {
+      if (currentState.gameMode == LanguageService.strings.highestScoreWins ||
+          currentState.gameMode == LanguageService.strings.lowestScoreWins) {
         // Check if any player has reached or exceeded the score limit
         for (final player in currentState.players) {
           if (player.score >= currentState.scoreLimit) {

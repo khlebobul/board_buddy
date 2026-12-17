@@ -43,7 +43,7 @@ import 'package:board_buddy/features/games/uno_zero/models/uno_zero_scoreboard.d
 import 'package:board_buddy/features/games/uno_zero/view/uno_zero_game.dart';
 import 'package:board_buddy/features/games/uno_zero/view/uno_zero_rules.dart';
 import 'package:board_buddy/features/games/uno_zero/view/uno_zero_start_screen.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:board_buddy/features/games/scrabble/view/scrabble_start_screen.dart';
 

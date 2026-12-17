@@ -2,9 +2,9 @@ import 'dart:ui';
 
 import 'package:board_buddy/config/constants/app_constants.dart';
 import 'package:board_buddy/config/theme/app_theme.dart';
-import 'package:board_buddy/generated/l10n.dart';
+import 'package:board_buddy/l10n/l10n.dart';
 import 'package:board_buddy/shared/models/player_model.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:use_scramble/use_scramble.dart';
 

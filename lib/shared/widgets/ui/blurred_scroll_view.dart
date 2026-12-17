@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A scrollable view with blur effects at the top and bottom edges.
 class BlurredScrollView extends StatelessWidget {

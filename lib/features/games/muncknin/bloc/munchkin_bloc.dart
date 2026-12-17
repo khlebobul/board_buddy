@@ -1,9 +1,10 @@
 import 'dart:convert';
+
 import 'package:bloc/bloc.dart';
-import 'package:board_buddy/generated/l10n.dart';
+import 'package:board_buddy/shared/services/language_service.dart';
 import 'package:board_buddy/shared/models/player_model.dart';
 import 'package:board_buddy/shared/services/database_service.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 part 'munchkin_event.dart';
 part 'munchkin_state.dart';
@@ -47,37 +48,36 @@ class MunchkinBloc extends Bloc<MunchkinEvent, MunchkinState> {
     InitializeMunchkinStartScreen event,
     Emitter<MunchkinState> emit,
   ) {
-    emit(MunchkinStartScreenState(
-      players: [],
-      selectedMode: S.current.multiplayer,
-      isSinglePlayer: false,
-    ));
+    emit(
+      MunchkinStartScreenState(
+        players: [],
+        selectedMode: LanguageService.strings.multiplayer,
+        isSinglePlayer: false,
+      ),
+    );
 
     // Check if there's a saved game
     add(CheckSavedGame());
   }
 
-  void _onSelectGameMode(
-    SelectGameMode event,
-    Emitter<MunchkinState> emit,
-  ) {
+  void _onSelectGameMode(SelectGameMode event, Emitter<MunchkinState> emit) {
     if (state is MunchkinStartScreenState) {
       final currentState = state as MunchkinStartScreenState;
       final lowerCaseMode = event.mode.toLowerCase();
-      final isSinglePlayer = lowerCaseMode.contains(S.current.singleplayer) ||
-          lowerCaseMode == S.current.singleplayer;
+      final isSinglePlayer =
+          lowerCaseMode.contains(LanguageService.strings.singleplayer) ||
+          lowerCaseMode == LanguageService.strings.singleplayer;
 
-      emit(currentState.copyWith(
-        selectedMode: event.mode,
-        isSinglePlayer: isSinglePlayer,
-      ));
+      emit(
+        currentState.copyWith(
+          selectedMode: event.mode,
+          isSinglePlayer: isSinglePlayer,
+        ),
+      );
     }
   }
 
-  void _onAddPlayer(
-    AddPlayer event,
-    Emitter<MunchkinState> emit,
-  ) {
+  void _onAddPlayer(AddPlayer event, Emitter<MunchkinState> emit) {
     if (state is MunchkinStartScreenState) {
       final currentState = state as MunchkinStartScreenState;
       final updatedPlayers = List<Player>.from(currentState.players)
@@ -99,18 +99,13 @@ class MunchkinBloc extends Bloc<MunchkinEvent, MunchkinState> {
       final updatedPlayers = List<Player>.from(currentState.players)
         ..add(initializedPlayer);
 
-      emit(currentState.copyWith(
-        players: updatedPlayers,
-      ));
+      emit(currentState.copyWith(players: updatedPlayers));
 
       add(SaveGameSession());
     }
   }
 
-  void _onRemovePlayer(
-    RemovePlayer event,
-    Emitter<MunchkinState> emit,
-  ) {
+  void _onRemovePlayer(RemovePlayer event, Emitter<MunchkinState> emit) {
     if (state is MunchkinStartScreenState) {
       final currentState = state as MunchkinStartScreenState;
       final updatedPlayers = List<Player>.from(currentState.players);
@@ -127,7 +122,8 @@ class MunchkinBloc extends Bloc<MunchkinEvent, MunchkinState> {
     Emitter<MunchkinState> emit,
   ) {
     final initializedPlayers = event.players.map((player) {
-      final hasExistingProgress = player.level != 1 ||
+      final hasExistingProgress =
+          player.level != 1 ||
           player.gear != 0 ||
           player.temporaryModifier != 0;
 
@@ -146,7 +142,8 @@ class MunchkinBloc extends Bloc<MunchkinEvent, MunchkinState> {
       } else {
         // This is a new game - set default Munchkin starting values
         debugPrint(
-            'InitializeGameScreen: Setting default values for ${player.name}');
+          'InitializeGameScreen: Setting default values for ${player.name}',
+        );
         return Player(
           name: player.name,
           id: player.id,
@@ -161,19 +158,18 @@ class MunchkinBloc extends Bloc<MunchkinEvent, MunchkinState> {
       }
     }).toList();
 
-    emit(MunchkinGameState(
-      players: initializedPlayers,
-      isSinglePlayer: event.isSinglePlayer,
-      history: [],
-      redoHistory: [],
-      isRestoredGame: false,
-    ));
+    emit(
+      MunchkinGameState(
+        players: initializedPlayers,
+        isSinglePlayer: event.isSinglePlayer,
+        history: [],
+        redoHistory: [],
+        isRestoredGame: false,
+      ),
+    );
   }
 
-  void _onIncreaseScore(
-    IncreaseScore event,
-    Emitter<MunchkinState> emit,
-  ) {
+  void _onIncreaseScore(IncreaseScore event, Emitter<MunchkinState> emit) {
     if (state is MunchkinGameState) {
       final currentState = state as MunchkinGameState;
       final updatedPlayers = List<Player>.from(currentState.players);
@@ -196,11 +192,13 @@ class MunchkinBloc extends Bloc<MunchkinEvent, MunchkinState> {
         final updatedHistory = List<ScoreHistoryItem>.from(currentState.history)
           ..add(historyItem);
 
-        emit(currentState.copyWith(
-          players: updatedPlayers,
-          history: updatedHistory,
-          redoHistory: [], // Clear redo history on new action
-        ));
+        emit(
+          currentState.copyWith(
+            players: updatedPlayers,
+            history: updatedHistory,
+            redoHistory: [], // Clear redo history on new action
+          ),
+        );
 
         // Save game after score change
         add(SaveGameSession());
@@ -208,10 +206,7 @@ class MunchkinBloc extends Bloc<MunchkinEvent, MunchkinState> {
     }
   }
 
-  void _onDecreaseScore(
-    DecreaseScore event,
-    Emitter<MunchkinState> emit,
-  ) {
+  void _onDecreaseScore(DecreaseScore event, Emitter<MunchkinState> emit) {
     if (state is MunchkinGameState) {
       final currentState = state as MunchkinGameState;
       final updatedPlayers = List<Player>.from(currentState.players);
@@ -232,15 +227,17 @@ class MunchkinBloc extends Bloc<MunchkinEvent, MunchkinState> {
 
           updatedPlayers[event.playerIndex].score -= 1;
 
-          final updatedHistory =
-              List<ScoreHistoryItem>.from(currentState.history)
-                ..add(historyItem);
+          final updatedHistory = List<ScoreHistoryItem>.from(
+            currentState.history,
+          )..add(historyItem);
 
-          emit(currentState.copyWith(
-            players: updatedPlayers,
-            history: updatedHistory,
-            redoHistory: [], // Clear redo history on new action
-          ));
+          emit(
+            currentState.copyWith(
+              players: updatedPlayers,
+              history: updatedHistory,
+              redoHistory: [], // Clear redo history on new action
+            ),
+          );
 
           add(SaveGameSession());
         }
@@ -248,10 +245,7 @@ class MunchkinBloc extends Bloc<MunchkinEvent, MunchkinState> {
     }
   }
 
-  void _onIncreaseGear(
-    IncreaseGear event,
-    Emitter<MunchkinState> emit,
-  ) {
+  void _onIncreaseGear(IncreaseGear event, Emitter<MunchkinState> emit) {
     if (state is MunchkinGameState) {
       final currentState = state as MunchkinGameState;
       final updatedPlayers = List<Player>.from(currentState.players);
@@ -273,16 +267,18 @@ class MunchkinBloc extends Bloc<MunchkinEvent, MunchkinState> {
         // Update total score based on gear + level
         updatedPlayers[event.playerIndex].score =
             updatedPlayers[event.playerIndex].gear +
-                updatedPlayers[event.playerIndex].level;
+            updatedPlayers[event.playerIndex].level;
 
         final updatedHistory = List<ScoreHistoryItem>.from(currentState.history)
           ..add(historyItem);
 
-        emit(currentState.copyWith(
-          players: updatedPlayers,
-          history: updatedHistory,
-          redoHistory: [], // Clear redo history on new action
-        ));
+        emit(
+          currentState.copyWith(
+            players: updatedPlayers,
+            history: updatedHistory,
+            redoHistory: [], // Clear redo history on new action
+          ),
+        );
 
         // Save game after gear change
         add(SaveGameSession());
@@ -290,10 +286,7 @@ class MunchkinBloc extends Bloc<MunchkinEvent, MunchkinState> {
     }
   }
 
-  void _onDecreaseGear(
-    DecreaseGear event,
-    Emitter<MunchkinState> emit,
-  ) {
+  void _onDecreaseGear(DecreaseGear event, Emitter<MunchkinState> emit) {
     if (state is MunchkinGameState) {
       final currentState = state as MunchkinGameState;
       final updatedPlayers = List<Player>.from(currentState.players);
@@ -316,17 +309,19 @@ class MunchkinBloc extends Bloc<MunchkinEvent, MunchkinState> {
           // Update total score based on gear + level
           updatedPlayers[event.playerIndex].score =
               updatedPlayers[event.playerIndex].gear +
-                  updatedPlayers[event.playerIndex].level;
+              updatedPlayers[event.playerIndex].level;
 
-          final updatedHistory =
-              List<ScoreHistoryItem>.from(currentState.history)
-                ..add(historyItem);
+          final updatedHistory = List<ScoreHistoryItem>.from(
+            currentState.history,
+          )..add(historyItem);
 
-          emit(currentState.copyWith(
-            players: updatedPlayers,
-            history: updatedHistory,
-            redoHistory: [], // Clear redo history on new action
-          ));
+          emit(
+            currentState.copyWith(
+              players: updatedPlayers,
+              history: updatedHistory,
+              redoHistory: [], // Clear redo history on new action
+            ),
+          );
 
           // Save game after gear change
           add(SaveGameSession());
@@ -335,10 +330,7 @@ class MunchkinBloc extends Bloc<MunchkinEvent, MunchkinState> {
     }
   }
 
-  void _onIncreaseLevel(
-    IncreaseLevel event,
-    Emitter<MunchkinState> emit,
-  ) {
+  void _onIncreaseLevel(IncreaseLevel event, Emitter<MunchkinState> emit) {
     if (state is MunchkinGameState) {
       final currentState = state as MunchkinGameState;
       final updatedPlayers = List<Player>.from(currentState.players);
@@ -360,16 +352,18 @@ class MunchkinBloc extends Bloc<MunchkinEvent, MunchkinState> {
         // Update total score based on gear + level
         updatedPlayers[event.playerIndex].score =
             updatedPlayers[event.playerIndex].gear +
-                updatedPlayers[event.playerIndex].level;
+            updatedPlayers[event.playerIndex].level;
 
         final updatedHistory = List<ScoreHistoryItem>.from(currentState.history)
           ..add(historyItem);
 
-        emit(currentState.copyWith(
-          players: updatedPlayers,
-          history: updatedHistory,
-          redoHistory: [], // Clear redo history on new action
-        ));
+        emit(
+          currentState.copyWith(
+            players: updatedPlayers,
+            history: updatedHistory,
+            redoHistory: [], // Clear redo history on new action
+          ),
+        );
 
         // Save game after level change
         add(SaveGameSession());
@@ -377,10 +371,7 @@ class MunchkinBloc extends Bloc<MunchkinEvent, MunchkinState> {
     }
   }
 
-  void _onDecreaseLevel(
-    DecreaseLevel event,
-    Emitter<MunchkinState> emit,
-  ) {
+  void _onDecreaseLevel(DecreaseLevel event, Emitter<MunchkinState> emit) {
     if (state is MunchkinGameState) {
       final currentState = state as MunchkinGameState;
       final updatedPlayers = List<Player>.from(currentState.players);
@@ -404,17 +395,19 @@ class MunchkinBloc extends Bloc<MunchkinEvent, MunchkinState> {
           // Update total score based on gear + level
           updatedPlayers[event.playerIndex].score =
               updatedPlayers[event.playerIndex].gear +
-                  updatedPlayers[event.playerIndex].level;
+              updatedPlayers[event.playerIndex].level;
 
-          final updatedHistory =
-              List<ScoreHistoryItem>.from(currentState.history)
-                ..add(historyItem);
+          final updatedHistory = List<ScoreHistoryItem>.from(
+            currentState.history,
+          )..add(historyItem);
 
-          emit(currentState.copyWith(
-            players: updatedPlayers,
-            history: updatedHistory,
-            redoHistory: [], // Clear redo history on new action
-          ));
+          emit(
+            currentState.copyWith(
+              players: updatedPlayers,
+              history: updatedHistory,
+              redoHistory: [], // Clear redo history on new action
+            ),
+          );
 
           // Save game after level change
           add(SaveGameSession());
@@ -423,10 +416,7 @@ class MunchkinBloc extends Bloc<MunchkinEvent, MunchkinState> {
     }
   }
 
-  void _onResetScores(
-    ResetScores event,
-    Emitter<MunchkinState> emit,
-  ) {
+  void _onResetScores(ResetScores event, Emitter<MunchkinState> emit) {
     if (state is MunchkinGameState) {
       final currentState = state as MunchkinGameState;
       final updatedPlayers = List<Player>.from(currentState.players);
@@ -440,11 +430,13 @@ class MunchkinBloc extends Bloc<MunchkinEvent, MunchkinState> {
         updatedPlayers[i].isCursed = false;
       }
 
-      emit(currentState.copyWith(
-        players: updatedPlayers,
-        history: [], // Clear history on reset
-        redoHistory: [], // Clear redo history on reset
-      ));
+      emit(
+        currentState.copyWith(
+          players: updatedPlayers,
+          history: [], // Clear history on reset
+          redoHistory: [], // Clear redo history on reset
+        ),
+      );
 
       // Delete saved game when resetting
       add(DeleteSavedGame());
@@ -483,11 +475,13 @@ class MunchkinBloc extends Bloc<MunchkinEvent, MunchkinState> {
         final updatedHistory = List<ScoreHistoryItem>.from(currentState.history)
           ..add(historyItem);
 
-        emit(currentState.copyWith(
-          players: updatedPlayers,
-          history: updatedHistory,
-          redoHistory: [], // Clear redo history on new action
-        ));
+        emit(
+          currentState.copyWith(
+            players: updatedPlayers,
+            history: updatedHistory,
+            redoHistory: [], // Clear redo history on new action
+          ),
+        );
 
         // Save game after resetting player modifiers
         add(SaveGameSession());
@@ -511,9 +505,8 @@ class MunchkinBloc extends Bloc<MunchkinEvent, MunchkinState> {
         debugPrint('  Modifier type: ${event.modifierType}');
         debugPrint('  New value: ${event.value}');
 
-        // Update the modifier based on the modifierType
-        // Note: We use string constants here instead of S.current because case patterns must be constant expressions
-        // These strings should match the keys in the localization files
+        // Update the modifier based on the modifierType.
+        // Case patterns must be constant, so these keys stay string literals.
         switch (event.modifierType) {
           case 'race1':
             player.modifiers = player.modifiers.copyWith(race1: event.value);
@@ -531,20 +524,24 @@ class MunchkinBloc extends Bloc<MunchkinEvent, MunchkinState> {
             player.modifiers = player.modifiers.copyWith(leftHand: event.value);
             break;
           case 'twoHanded':
-            player.modifiers =
-                player.modifiers.copyWith(twoHanded: event.value);
+            player.modifiers = player.modifiers.copyWith(
+              twoHanded: event.value,
+            );
             break;
           case 'rightHand':
-            player.modifiers =
-                player.modifiers.copyWith(rightHand: event.value);
+            player.modifiers = player.modifiers.copyWith(
+              rightHand: event.value,
+            );
             break;
           case 'firstBonus':
-            player.modifiers =
-                player.modifiers.copyWith(firstBonus: event.value);
+            player.modifiers = player.modifiers.copyWith(
+              firstBonus: event.value,
+            );
             break;
           case 'secondBonus':
-            player.modifiers =
-                player.modifiers.copyWith(secondBonus: event.value);
+            player.modifiers = player.modifiers.copyWith(
+              secondBonus: event.value,
+            );
             break;
           case 'headGear':
             player.modifiers = player.modifiers.copyWith(headGear: event.value);
@@ -559,9 +556,7 @@ class MunchkinBloc extends Bloc<MunchkinEvent, MunchkinState> {
 
         final newPlayers = updatedPlayers.map((player) => player).toList();
 
-        emit(currentState.copyWith(
-          players: newPlayers,
-        ));
+        emit(currentState.copyWith(players: newPlayers));
 
         // Save game after modifiers change
         add(SaveGameSession());
@@ -593,11 +588,14 @@ class MunchkinBloc extends Bloc<MunchkinEvent, MunchkinState> {
           );
 
           debugPrint(
-              'Explicitly toggling gender for player ${event.playerIndex}');
+            'Explicitly toggling gender for player ${event.playerIndex}',
+          );
           debugPrint(
-              '  Original player gender: ${originalPlayer.isMale ? "Male" : "Female"}');
+            '  Original player gender: ${originalPlayer.isMale ? "Male" : "Female"}',
+          );
           debugPrint(
-              '  Updated player gender: ${updatedPlayer.isMale ? "Male" : "Female"}');
+            '  Updated player gender: ${updatedPlayer.isMale ? "Male" : "Female"}',
+          );
 
           updatedPlayers.add(updatedPlayer);
         } else {
@@ -605,9 +603,7 @@ class MunchkinBloc extends Bloc<MunchkinEvent, MunchkinState> {
         }
       }
 
-      emit(currentState.copyWith(
-        players: updatedPlayers,
-      ));
+      emit(currentState.copyWith(players: updatedPlayers));
 
       // Save game after gender change
       add(SaveGameSession());
@@ -638,7 +634,8 @@ class MunchkinBloc extends Bloc<MunchkinEvent, MunchkinState> {
           );
 
           debugPrint(
-              'Explicitly toggling curse status for player ${event.playerIndex}');
+            'Explicitly toggling curse status for player ${event.playerIndex}',
+          );
           debugPrint('  Original player isCursed: ${originalPlayer.isCursed}');
           debugPrint('  Updated player isCursed: ${updatedPlayer.isCursed}');
 
@@ -648,18 +645,13 @@ class MunchkinBloc extends Bloc<MunchkinEvent, MunchkinState> {
         }
       }
 
-      emit(currentState.copyWith(
-        players: updatedPlayers,
-      ));
+      emit(currentState.copyWith(players: updatedPlayers));
 
       add(SaveGameSession());
     }
   }
 
-  void _onUndoAction(
-    UndoAction event,
-    Emitter<MunchkinState> emit,
-  ) {
+  void _onUndoAction(UndoAction event, Emitter<MunchkinState> emit) {
     if (state is MunchkinGameState) {
       final currentState = state as MunchkinGameState;
       final currentPlayerIndex = event.playerIndex;
@@ -675,19 +667,21 @@ class MunchkinBloc extends Bloc<MunchkinEvent, MunchkinState> {
         final historyItem = playerHistory.last;
 
         // Find the index of this item in the history
-        final historyIndex = currentState.history
-            .lastIndexWhere((item) => item.playerIndex == currentPlayerIndex);
+        final historyIndex = currentState.history.lastIndexWhere(
+          (item) => item.playerIndex == currentPlayerIndex,
+        );
 
         if (historyIndex != -1) {
           // Remove the last history item
-          final updatedHistory =
-              List<ScoreHistoryItem>.from(currentState.history);
+          final updatedHistory = List<ScoreHistoryItem>.from(
+            currentState.history,
+          );
           final removedItem = updatedHistory.removeAt(historyIndex);
 
           // Add the removed history item to the redo history
-          final updatedRedoHistory =
-              List<ScoreHistoryItem>.from(currentState.redoHistory)
-                ..add(removedItem);
+          final updatedRedoHistory = List<ScoreHistoryItem>.from(
+            currentState.redoHistory,
+          )..add(removedItem);
 
           final player = updatedPlayers[currentPlayerIndex];
 
@@ -708,11 +702,13 @@ class MunchkinBloc extends Bloc<MunchkinEvent, MunchkinState> {
             player.temporaryModifier = historyItem.oldTemporaryModifier!;
           }
 
-          emit(currentState.copyWith(
-            players: updatedPlayers,
-            history: updatedHistory,
-            redoHistory: updatedRedoHistory,
-          ));
+          emit(
+            currentState.copyWith(
+              players: updatedPlayers,
+              history: updatedHistory,
+              redoHistory: updatedRedoHistory,
+            ),
+          );
 
           // Save game after undo
           add(SaveGameSession());
@@ -721,10 +717,7 @@ class MunchkinBloc extends Bloc<MunchkinEvent, MunchkinState> {
     }
   }
 
-  void _onRedoAction(
-    RedoAction event,
-    Emitter<MunchkinState> emit,
-  ) {
+  void _onRedoAction(RedoAction event, Emitter<MunchkinState> emit) {
     if (state is MunchkinGameState) {
       final currentState = state as MunchkinGameState;
       final currentPlayerIndex = event.playerIndex;
@@ -740,19 +733,21 @@ class MunchkinBloc extends Bloc<MunchkinEvent, MunchkinState> {
         final redoItem = playerRedoHistory.last;
 
         // Find the index of this item in the redo history
-        final redoIndex = currentState.redoHistory
-            .lastIndexWhere((item) => item.playerIndex == currentPlayerIndex);
+        final redoIndex = currentState.redoHistory.lastIndexWhere(
+          (item) => item.playerIndex == currentPlayerIndex,
+        );
 
         if (redoIndex != -1) {
           // Remove the last redo history item
-          final updatedRedoHistory =
-              List<ScoreHistoryItem>.from(currentState.redoHistory);
+          final updatedRedoHistory = List<ScoreHistoryItem>.from(
+            currentState.redoHistory,
+          );
           final removedRedoItem = updatedRedoHistory.removeAt(redoIndex);
 
           // Add the removed redo history item to the history
-          final updatedHistory =
-              List<ScoreHistoryItem>.from(currentState.history)
-                ..add(removedRedoItem);
+          final updatedHistory = List<ScoreHistoryItem>.from(
+            currentState.history,
+          )..add(removedRedoItem);
 
           final player = updatedPlayers[currentPlayerIndex];
 
@@ -773,11 +768,13 @@ class MunchkinBloc extends Bloc<MunchkinEvent, MunchkinState> {
             player.temporaryModifier = redoItem.newTemporaryModifier!;
           }
 
-          emit(currentState.copyWith(
-            players: updatedPlayers,
-            history: updatedHistory,
-            redoHistory: updatedRedoHistory,
-          ));
+          emit(
+            currentState.copyWith(
+              players: updatedPlayers,
+              history: updatedHistory,
+              redoHistory: updatedRedoHistory,
+            ),
+          );
 
           // Save game after redo
           add(SaveGameSession());
@@ -819,11 +816,13 @@ class MunchkinBloc extends Bloc<MunchkinEvent, MunchkinState> {
         final updatedHistory = List<ScoreHistoryItem>.from(currentState.history)
           ..add(historyItem);
 
-        emit(currentState.copyWith(
-          players: updatedPlayers,
-          history: updatedHistory,
-          redoHistory: [], // Clear redo history on new action
-        ));
+        emit(
+          currentState.copyWith(
+            players: updatedPlayers,
+            history: updatedHistory,
+            redoHistory: [], // Clear redo history on new action
+          ),
+        );
 
         // Save game after temporary modifier change
         add(SaveGameSession());
@@ -863,11 +862,13 @@ class MunchkinBloc extends Bloc<MunchkinEvent, MunchkinState> {
         final updatedHistory = List<ScoreHistoryItem>.from(currentState.history)
           ..add(historyItem);
 
-        emit(currentState.copyWith(
-          players: updatedPlayers,
-          history: updatedHistory,
-          redoHistory: [], // Clear redo history on new action
-        ));
+        emit(
+          currentState.copyWith(
+            players: updatedPlayers,
+            history: updatedHistory,
+            redoHistory: [], // Clear redo history on new action
+          ),
+        );
 
         // Save game after clearing temporary modifiers
         add(SaveGameSession());
@@ -934,11 +935,13 @@ class MunchkinBloc extends Bloc<MunchkinEvent, MunchkinState> {
 
           debugPrint('Restored player $i: ${players[i].name}');
           debugPrint(
-              '  Score recalculated: ${players[i].score} (level: ${players[i].level} + gear: ${players[i].gear})');
+            '  Score recalculated: ${players[i].score} (level: ${players[i].level} + gear: ${players[i].gear})',
+          );
           debugPrint('  Level: ${players[i].level}, Gear: ${players[i].gear}');
           debugPrint('  Temporary Modifier: ${players[i].temporaryModifier}');
           debugPrint(
-              '  Gender: ${players[i].isMale ? "Male" : "Female"}, Cursed: ${players[i].isCursed}');
+            '  Gender: ${players[i].isMale ? "Male" : "Female"}, Cursed: ${players[i].isCursed}',
+          );
 
           // Restore player modifiers
           if (playerData.containsKey('modifiers')) {
@@ -967,26 +970,22 @@ class MunchkinBloc extends Bloc<MunchkinEvent, MunchkinState> {
       final isSinglePlayer = customData['is_single_player'] as bool? ?? false;
 
       // Emit game state
-      emit(MunchkinGameState(
-        players: players,
-        isSinglePlayer: isSinglePlayer,
-        history: [], // Start with empty history for the loaded game
-        redoHistory: [], // Start with empty redo history for the loaded game
-        isRestoredGame: true,
-      ));
+      emit(
+        MunchkinGameState(
+          players: players,
+          isSinglePlayer: isSinglePlayer,
+          history: [], // Start with empty history for the loaded game
+          redoHistory: [], // Start with empty redo history for the loaded game
+          isRestoredGame: true,
+        ),
+      );
 
       // Notify that the game has been loaded with these specific details
-      add(GameLoaded(
-        players: players,
-        isSinglePlayer: isSinglePlayer,
-      ));
+      add(GameLoaded(players: players, isSinglePlayer: isSinglePlayer));
     }
   }
 
-  void _onGameLoaded(
-    GameLoaded event,
-    Emitter<MunchkinState> emit,
-  ) {
+  void _onGameLoaded(GameLoaded event, Emitter<MunchkinState> emit) {
     // This handler allows listeners to react to the successful loading of a game
     // The state has already been updated in _onLoadSavedGame, so no need to emit here
   }
@@ -1054,7 +1053,8 @@ class MunchkinBloc extends Bloc<MunchkinEvent, MunchkinState> {
           };
 
           debugPrint(
-              'Saving player $i: ${player.name} (level: ${player.level}, gear: ${player.gear}, temp_modifier: ${player.temporaryModifier})');
+            'Saving player $i: ${player.name} (level: ${player.level}, gear: ${player.gear}, temp_modifier: ${player.temporaryModifier})',
+          );
         }
 
         // Create player score history map

@@ -2,9 +2,9 @@ import 'package:board_buddy/config/constants/app_constants.dart';
 import 'package:board_buddy/config/theme/app_theme.dart';
 import 'package:board_buddy/config/utils/useful_methods.dart';
 import 'package:board_buddy/features/games/thousand/models/thousand_models.dart';
-import 'package:board_buddy/generated/l10n.dart';
+import 'package:board_buddy/l10n/l10n.dart';
 import 'package:board_buddy/shared/models/player_model.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:not_static_icons/not_static_icons.dart';
 
 class PlayersScoreWidget extends StatelessWidget {

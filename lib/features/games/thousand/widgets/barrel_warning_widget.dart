@@ -1,8 +1,8 @@
 import 'package:board_buddy/config/constants/app_constants.dart';
 import 'package:board_buddy/config/theme/app_theme.dart';
 import 'package:board_buddy/features/games/thousand/bloc/thousand_bloc.dart';
-import 'package:board_buddy/generated/l10n.dart';
-import 'package:flutter/material.dart';
+import 'package:board_buddy/l10n/l10n.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gaimon/gaimon.dart';
 

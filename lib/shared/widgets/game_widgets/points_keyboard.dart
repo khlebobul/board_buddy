@@ -1,6 +1,6 @@
 import 'package:board_buddy/config/theme/app_theme.dart';
 import 'package:board_buddy/shared/widgets/ui/pressable.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:gaimon/gaimon.dart';
 import 'package:not_static_icons/not_static_icons.dart';
 

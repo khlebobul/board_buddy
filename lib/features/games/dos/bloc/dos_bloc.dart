@@ -1,8 +1,8 @@
 import 'package:bloc/bloc.dart';
-import 'package:board_buddy/generated/l10n.dart';
+import 'package:board_buddy/shared/services/language_service.dart';
 import 'package:board_buddy/shared/models/player_model.dart';
 import 'package:board_buddy/shared/services/database_service.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 part 'dos_event.dart';
 part 'dos_state.dart';
@@ -43,7 +43,7 @@ class DosBloc extends Bloc<DosEvent, DosState> {
   ) {
     emit(DosStartScreenState(
       players: [],
-      selectedMode: S.current.highestScoreWins,
+      selectedMode: LanguageService.strings.highestScoreWins,
       scoreLimit: 200,
     ));
 
@@ -351,8 +351,8 @@ class DosBloc extends Bloc<DosEvent, DosState> {
       final currentState = state as DosGameState;
       bool gameEnded = false;
 
-      if (currentState.gameMode == S.current.highestScoreWins ||
-          currentState.gameMode == S.current.lowestScoreWins) {
+      if (currentState.gameMode == LanguageService.strings.highestScoreWins ||
+          currentState.gameMode == LanguageService.strings.lowestScoreWins) {
         // Check if any player has reached or exceeded the score limit
         for (final player in currentState.players) {
           if (player.score >= currentState.scoreLimit) {

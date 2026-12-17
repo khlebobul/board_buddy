@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.4.4]
+
+### Improvements
+- Restored the missing number attribute in the SET example across all languages and translated two DOS headings into Spanish.
+- Kept game messages and the interface in sync when switching languages. Unsupported saved languages now fall back to English in settings too.
+
+### Technical updates
+- Migrated all ten languages to Flutter’s `gen-l10n` and added tests for plurals, placeholders and language fallback.
+- Updated the app to use the standalone Material and Cupertino libraries.
+- Updated Gradle to 9.5.0, Android Gradle Plugin to 9.3.1 and Kotlin to 2.4.20.
+- Bumped the app version to 1.4.4 (build 42), including iOS project settings.
+
 ## [1.4.3]
 
 ### Improvements

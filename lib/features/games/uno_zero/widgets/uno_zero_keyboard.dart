@@ -1,6 +1,6 @@
-import 'package:board_buddy/generated/l10n.dart';
+import 'package:board_buddy/l10n/l10n.dart';
 import 'package:board_buddy/shared/widgets/game_widgets/points_keyboard.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class UnoZeroKeyboard extends StatelessWidget {
   final ValueChanged<String> onDigit;

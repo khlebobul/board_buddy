@@ -1,13 +1,12 @@
 import 'dart:io';
 
-import 'package:board_buddy/generated/l10n.dart';
+import 'package:board_buddy/l10n/l10n.dart';
 import 'package:board_buddy/config/theme/app_theme.dart';
 import 'package:board_buddy/config/constants/app_constants.dart';
 import 'package:board_buddy/shared/widgets/ui/pressable.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:gen_art_bg/gen_art_bg.dart';
-import 'package:material_ui/material_ui.dart' as material_ui;
+import 'package:material_ui/material_ui.dart';
 import 'package:upgrader/upgrader.dart';
 import 'package:use_scramble/use_scramble.dart';
 
@@ -40,29 +39,29 @@ class _HomeScreenState extends State<HomeScreen> {
     Navigator.pushNamed(context, routeName);
   }
 
-  material_ui.ThemeData _upgradeDialogTheme(UIThemes theme) {
+  ThemeData _upgradeDialogTheme(UIThemes theme) {
     final isDark = theme.isDarkTheme;
     final background = theme.bgColor;
     final foreground = theme.textColor;
-    return material_ui.ThemeData(
+    return ThemeData(
       useMaterial3: true,
       brightness: isDark ? Brightness.dark : Brightness.light,
       fontFamily: 'RobotoMono',
       scaffoldBackgroundColor: background,
       colorScheme: isDark
-          ? material_ui.ColorScheme.dark(
+          ? ColorScheme.dark(
               primary: foreground,
               onPrimary: background,
               surface: background,
               onSurface: foreground,
             )
-          : material_ui.ColorScheme.light(
+          : ColorScheme.light(
               primary: foreground,
               onPrimary: background,
               surface: background,
               onSurface: foreground,
             ),
-      dialogTheme: material_ui.DialogThemeData(backgroundColor: background),
+      dialogTheme: DialogThemeData(backgroundColor: background),
     );
   }
 
@@ -132,7 +131,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
     );
 
-    final upgradeAlert = material_ui.Theme(
+    final upgradeAlert = Theme(
       data: _upgradeDialogTheme(theme),
       child: UpgradeAlert(
         showReleaseNotes: false,

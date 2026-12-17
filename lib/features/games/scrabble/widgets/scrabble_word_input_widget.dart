@@ -1,10 +1,10 @@
-import 'package:board_buddy/generated/l10n.dart';
+import 'package:board_buddy/l10n/l10n.dart';
 import 'package:board_buddy/config/theme/app_theme.dart';
 import 'package:board_buddy/config/constants/app_constants.dart';
 import 'package:board_buddy/config/utils/scrabble_letter_values.dart';
 import 'package:board_buddy/shared/models/player_model.dart';
 import 'package:board_buddy/shared/widgets/ui/animated_snackbar.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_popup/flutter_popup.dart';
 import 'package:not_static_icons/not_static_icons.dart';
@@ -164,7 +164,7 @@ class ScrabbleWordInputWidgetState extends State<ScrabbleWordInputWidget> {
       setState(() {
         _moveHistory.add({
           'player': currentPlayer,
-          'word': S.current.skip,
+          'word': S.of(context).skip,
           'score': 0,
         });
       });
@@ -173,7 +173,7 @@ class ScrabbleWordInputWidgetState extends State<ScrabbleWordInputWidget> {
       setState(() {
         _moveHistory.add({
           'player': currentPlayer,
-          'word': S.current.skip,
+          'word': S.of(context).skip,
           'score': 0,
         });
         _nextPlayer();
@@ -207,7 +207,7 @@ class ScrabbleWordInputWidgetState extends State<ScrabbleWordInputWidget> {
           letterValue *= 2;
         } else if (modifier == GameConst.scrabblex3) {
           letterValue *= 3;
-        } else if (modifier == S.current.blankTile) {
+        } else if (modifier == S.of(context).blankTile) {
           letterValue = 0;
         }
       }
@@ -328,7 +328,7 @@ class ScrabbleWordInputWidgetState extends State<ScrabbleWordInputWidget> {
         strokeWidth: 1,
         enableTouchInteraction: false,
       );
-    } else if (modifier == S.current.blankTile) {
+    } else if (modifier == S.of(context).blankTile) {
       return Text(
         'b',
         style: theme.display7.copyWith(color: theme.redColor),
@@ -376,7 +376,7 @@ class ScrabbleWordInputWidgetState extends State<ScrabbleWordInputWidget> {
                 behavior: HitTestBehavior.opaque,
                 onTap: _skipTurn,
                 child: TextScramble(
-                    text: S.current.skip,
+                    text: S.of(context).skip,
                     builder: (context, scrambledText) => Text(
                           scrambledText,
                           style: theme.display2.copyWith(color: theme.redColor),
@@ -398,7 +398,7 @@ class ScrabbleWordInputWidgetState extends State<ScrabbleWordInputWidget> {
                     {required currentLength, required isFocused, maxLength}) =>
                 null,
             decoration: InputDecoration(
-              hintText: S.current.enterAWord,
+              hintText: S.of(context).enterAWord,
               hintStyle:
                   theme.display2.copyWith(color: theme.secondaryTextColor),
               border: OutlineInputBorder(
@@ -451,7 +451,7 @@ class ScrabbleWordInputWidgetState extends State<ScrabbleWordInputWidget> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    '${S.current.wordModifier}$_wordModifier',
+                    '${S.of(context).wordModifier}$_wordModifier',
                     style: theme.display6.copyWith(color: theme.redColor),
                   ),
                   const SizedBox(width: 8),
@@ -522,11 +522,11 @@ class ScrabbleWordInputWidgetState extends State<ScrabbleWordInputWidget> {
                                   _applyModifier(letter, index, 'star'),
                             ),
                             _buildModifierButton(
-                              Text('${GameConst.scrabblex2}${S.current.nWord}',
+                              Text('${GameConst.scrabblex2}${S.of(context).nWord}',
                                   style: theme.display7,
                                   textAlign: TextAlign.center),
                               () => _applyModifier(
-                                  letter, index, S.current.x2Word),
+                                  letter, index, S.of(context).x2Word),
                             ),
                             _buildModifierButton(
                               Text(
