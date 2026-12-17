@@ -1,8 +1,8 @@
 import 'package:bloc/bloc.dart';
-import 'package:board_buddy/generated/l10n.dart';
+import 'package:board_buddy/shared/services/language_service.dart';
 import 'package:board_buddy/shared/models/player_model.dart';
 import 'package:board_buddy/shared/services/database_service.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 part 'scrabble_event.dart';
 part 'scrabble_state.dart';
@@ -194,7 +194,7 @@ class ScrabbleBloc extends Bloc<ScrabbleEvent, ScrabbleState> {
           List<Map<String, dynamic>>.from(currentState.moveHistory)
             ..add({
               'player': event.player,
-              'word': S.current.skip,
+              'word': LanguageService.strings.skip,
               'score': 0,
             });
 

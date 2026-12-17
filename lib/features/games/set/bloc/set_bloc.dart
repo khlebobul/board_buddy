@@ -1,8 +1,8 @@
 import 'package:bloc/bloc.dart';
-import 'package:board_buddy/generated/l10n.dart';
+import 'package:board_buddy/shared/services/language_service.dart';
 import 'package:board_buddy/shared/models/player_model.dart';
 import 'package:board_buddy/shared/services/database_service.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'dart:convert';
 
 part 'set_event.dart';
@@ -38,7 +38,7 @@ class SetBloc extends Bloc<SetEvent, SetState> {
   ) {
     emit(SetStartScreenState(
       players: [],
-      selectedMode: S.current.multiplayer,
+      selectedMode: LanguageService.strings.multiplayer,
       isSinglePlayer: false,
     ));
 
@@ -52,8 +52,8 @@ class SetBloc extends Bloc<SetEvent, SetState> {
     if (state is SetStartScreenState) {
       final currentState = state as SetStartScreenState;
       final lowerCaseMode = event.mode.toLowerCase();
-      final isSinglePlayer = lowerCaseMode.contains(S.current.singleplayer) ||
-          lowerCaseMode == S.current.singleplayer;
+      final isSinglePlayer = lowerCaseMode.contains(LanguageService.strings.singleplayer) ||
+          lowerCaseMode == LanguageService.strings.singleplayer;
 
       emit(currentState.copyWith(
         selectedMode: event.mode,
@@ -168,7 +168,7 @@ class SetBloc extends Bloc<SetEvent, SetState> {
       // Set up game state with loaded data
       emit(SetGameState(
         players: players,
-        isSinglePlayer: session['game_mode'] == S.current.singleplayer,
+        isSinglePlayer: session['game_mode'] == LanguageService.strings.singleplayer,
         history: history,
         redoHistory: [],
         timerSeconds: timerSeconds,
@@ -226,8 +226,8 @@ class SetBloc extends Bloc<SetEvent, SetState> {
           gameType: 'set',
           scoreLimit: 0, // Set doesn't use a score limit
           gameMode: gameState.isSinglePlayer
-              ? S.current.singleplayer
-              : S.current.multiplayer,
+              ? LanguageService.strings.singleplayer
+              : LanguageService.strings.multiplayer,
           players: gameState.players,
           playerScoreHistory: playerScoreHistory,
           customData: customData,
@@ -273,8 +273,8 @@ class SetBloc extends Bloc<SetEvent, SetState> {
           gameType: 'set',
           scoreLimit: 0,
           gameMode: gameState.isSinglePlayer
-              ? S.current.singleplayer
-              : S.current.multiplayer,
+              ? LanguageService.strings.singleplayer
+              : LanguageService.strings.multiplayer,
           players: gameState.players,
           playerScoreHistory: playerScoreHistory,
           customData: customData,

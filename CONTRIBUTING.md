@@ -89,8 +89,9 @@ flutter run
 
 ### Localisation
 
-- Add new translations in the `lib/l10n/` directory.
-- Use the `intl` package to translate strings.
+- Add translations as ARB files in `lib/l10n/` (`intl_<language>.arb`). English `intl_en.arb` is the template.
+- Placeholders and plurals need `@key` metadata in the template. `flutter gen-l10n` checks them when it generates `S`.
+- `flutter: generate: true` regenerates `lib/l10n/l10n.dart` on `flutter pub get`. Widgets read strings with `S.of(context)`.
 
 ## How to Get in Touch
 

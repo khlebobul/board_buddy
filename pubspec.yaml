@@ -2,7 +2,7 @@ name: board_buddy
 description: "A new Flutter project."
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 
-version: 1.4.3+41
+version: 1.4.4+42
 
 environment:
   sdk: ^3.5.3
@@ -46,7 +46,6 @@ dev_dependencies:
     sdk: flutter
   flutter_lints: ^6.0.0
   flutter_launcher_icons: ^0.14.4
-  intl_translation: ^0.22.0
   build_runner: ^2.17.1
   sqflite_common_ffi: ^2.4.7
 
@@ -62,6 +61,7 @@ flutter_launcher_icons:
   adaptive_icon_background: "#ffffff"
 
 flutter:
+  generate: true
 
   uses-material-design: true
 
@@ -72,7 +72,3 @@ flutter:
         weight: 400
       - asset: assets/fonts/roboto_mono_thin.ttf
         weight: 300
-
-
-flutter_intl:
-  enabled: true

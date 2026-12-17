@@ -1,7 +1,7 @@
-import 'package:board_buddy/generated/l10n.dart';
+import 'package:board_buddy/l10n/l10n.dart';
 import 'package:board_buddy/shared/models/player_model.dart';
 import 'package:board_buddy/shared/widgets/ui/modal_window_widget.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class MermaidVictoryDialog {
   static void show({

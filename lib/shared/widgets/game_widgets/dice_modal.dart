@@ -1,6 +1,6 @@
 import 'dart:math';
 import 'package:board_buddy/config/theme/app_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 /// Widget that represents a dice modal dialog.

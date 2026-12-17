@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // System chrome sits outside the real app's safe area.
 class DuoSystemBars extends StatelessWidget {

@@ -1,4 +1,4 @@
-import 'package:board_buddy/generated/l10n.dart';
+import 'package:board_buddy/l10n/l10n.dart';
 import 'package:board_buddy/features/splash/view/splash_screen.dart';
 import 'package:board_buddy/shared/services/language_service.dart';
 import 'package:board_buddy/shared/services/logger_service.dart';
@@ -6,11 +6,8 @@ import 'package:board_buddy/shared/services/preferences_service.dart';
 import 'package:board_buddy/shared/services/theme_service.dart';
 import 'package:board_buddy/config/theme/app_theme.dart';
 import 'package:board_buddy/config/routes/routes.dart';
-import 'package:cupertino_ui/cupertino_ui.dart' as cupertino_ui;
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:material_ui/material_ui.dart' as material_ui;
+import 'package:material_ui/material_ui.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:talker_flutter/talker_flutter.dart';
@@ -68,57 +65,43 @@ void main() async {
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
+  static final Future<String> _initialLanguage =
+      LanguageService.getInitialLanguage();
+
   @override
   Widget build(BuildContext context) {
     return ValueListenableBuilder<ThemeMode>(
       valueListenable: ThemeService.themeNotifier,
       builder: (context, themeMode, child) {
-        return FutureBuilder(
-          future: LanguageService.getInitialLanguage(),
+        return FutureBuilder<String>(
+          future: _initialLanguage,
           builder: (BuildContext context, AsyncSnapshot<String> snapshot) {
             if (snapshot.connectionState == ConnectionState.waiting) {
               return const SizedBox.shrink();
             } else {
-              return MaterialApp(
-                routes: AppRoutes.routes,
-                onGenerateRoute: AppRoutes.onGenerateRoute,
-                debugShowCheckedModeBanner: false,
-                theme: UIThemes.lightTheme(),
-                darkTheme: UIThemes.darkTheme(),
-                themeMode: themeMode,
-                home: const SplashScreen(),
-                locale: Locale(snapshot.data ?? 'en'),
-                navigatorObservers: [
-                  TalkerRouteObserver(talker),
-                ],
-                builder: (context, child) {
-                  return TalkerWrapper(
-                    talker: talker,
-                    child: child!,
+              return ValueListenableBuilder<Locale>(
+                valueListenable: LanguageService.localeNotifier,
+                builder: (context, locale, child) {
+                  return MaterialApp(
+                    routes: AppRoutes.routes,
+                    onGenerateRoute: AppRoutes.onGenerateRoute,
+                    debugShowCheckedModeBanner: false,
+                    theme: UIThemes.lightTheme(),
+                    darkTheme: UIThemes.darkTheme(),
+                    themeMode: themeMode,
+                    home: const SplashScreen(),
+                    locale: locale,
+                    navigatorObservers: [TalkerRouteObserver(talker)],
+                    builder: (context, child) {
+                      return TalkerWrapper(talker: talker, child: child!);
+                    },
+                    localizationsDelegates: const [
+                      S.delegate,
+                      ...GlobalMaterialLocalizations.delegates,
+                    ],
+                    supportedLocales: S.supportedLocales,
                   );
                 },
-                localizationsDelegates: const [
-                  S.delegate,
-                  GlobalMaterialLocalizations.delegate,
-                  GlobalWidgetsLocalizations.delegate,
-                  GlobalCupertinoLocalizations.delegate,
-                  // UpgradeAlert in upgrader 14 looks up the standalone
-                  // design libraries, not the copies bundled with Flutter.
-                  material_ui.GlobalMaterialLocalizations.delegate,
-                  cupertino_ui.GlobalCupertinoLocalizations.delegate,
-                ],
-                supportedLocales: const [
-                  Locale('en', ''),
-                  Locale('ru', ''),
-                  Locale('de', ''),
-                  Locale('fr', ''),
-                  Locale('es', ''),
-                  Locale('it', ''),
-                  Locale('zh', ''),
-                  Locale('ja', ''),
-                  Locale('ko', ''),
-                  Locale('hi', ''),
-                ],
               );
             }
           },

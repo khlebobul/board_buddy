@@ -1,5 +1,5 @@
 import 'package:board_buddy/config/theme/app_colors.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 class UIThemes {

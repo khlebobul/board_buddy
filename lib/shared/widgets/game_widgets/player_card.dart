@@ -1,6 +1,6 @@
 import 'package:board_buddy/shared/models/player_model.dart';
 import 'package:board_buddy/config/theme/app_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// widget that represents a card displaying player information.
 class PlayerCard extends StatelessWidget {

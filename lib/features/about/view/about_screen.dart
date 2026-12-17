@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:board_buddy/generated/l10n.dart';
+import 'package:board_buddy/l10n/l10n.dart';
 import 'package:board_buddy/config/theme/app_theme.dart';
 import 'package:board_buddy/config/constants/app_constants.dart';
 import 'package:board_buddy/config/utils/market_helper.dart';
@@ -8,7 +8,7 @@ import 'package:board_buddy/shared/widgets/ui/custom_app_bar.dart';
 import 'package:board_buddy/features/about/widgets/link_btn.dart';
 import 'package:board_buddy/shared/services/review_service.dart';
 import 'package:board_buddy/shared/widgets/ui/blurred_scroll_view.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AboutScreen extends StatefulWidget {
   const AboutScreen({super.key});

@@ -1,4 +1,4 @@
-import 'package:board_buddy/generated/l10n.dart';
+import 'package:board_buddy/l10n/l10n.dart';
 import 'package:board_buddy/features/settings/bloc/settings_bloc.dart';
 import 'package:board_buddy/shared/services/language_service.dart';
 import 'package:board_buddy/shared/services/preferences_service.dart';
@@ -8,7 +8,7 @@ import 'package:board_buddy/config/constants/app_constants.dart';
 import 'package:board_buddy/config/utils/useful_methods.dart';
 import 'package:board_buddy/shared/widgets/ui/blurred_scroll_view.dart';
 import 'package:board_buddy/shared/widgets/ui/custom_app_bar.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:use_scramble/use_scramble.dart';
 

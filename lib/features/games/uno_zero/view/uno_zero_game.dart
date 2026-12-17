@@ -4,13 +4,13 @@ import 'package:board_buddy/features/games/common/utils/game_end_modal_helper.da
 import 'package:board_buddy/features/games/uno_zero/bloc/uno_zero_bloc.dart';
 import 'package:board_buddy/features/games/uno_zero/widgets/info_uno_zero_dialog.dart';
 import 'package:board_buddy/features/games/uno_zero/widgets/uno_zero_keyboard.dart';
-import 'package:board_buddy/generated/l10n.dart';
+import 'package:board_buddy/l10n/l10n.dart';
 import 'package:board_buddy/shared/models/player_model.dart';
 import 'package:board_buddy/shared/widgets/game_widgets/player_card.dart';
 import 'package:board_buddy/shared/widgets/game_widgets/players_indicator.dart';
 import 'package:board_buddy/shared/widgets/ui/bottom_game_widget.dart';
 import 'package:board_buddy/shared/widgets/ui/custom_app_bar.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class UnoZeroGame extends StatefulWidget {

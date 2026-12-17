@@ -1,5 +1,5 @@
 import 'package:board_buddy/shared/services/preferences_service.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ThemeService {
   static final ValueNotifier<ThemeMode> themeNotifier =

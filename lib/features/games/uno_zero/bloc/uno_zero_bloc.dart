@@ -2,7 +2,7 @@ import 'package:bloc/bloc.dart';
 import 'package:board_buddy/features/games/uno_zero/models/uno_zero_scoreboard.dart';
 import 'package:board_buddy/shared/models/player_model.dart';
 import 'package:board_buddy/shared/services/database_service.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 part 'uno_zero_event.dart';
 part 'uno_zero_state.dart';

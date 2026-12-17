@@ -7,14 +7,14 @@ import 'package:board_buddy/features/games/sea_salt_paper/widgets/color_majority
 import 'package:board_buddy/features/games/sea_salt_paper/widgets/info_sea_salt_paper_dialog.dart';
 import 'package:board_buddy/features/games/sea_salt_paper/widgets/mermaid_victory_dialog.dart';
 import 'package:board_buddy/features/games/sea_salt_paper/widgets/sea_salt_paper_score_keyboard.dart';
-import 'package:board_buddy/generated/l10n.dart';
+import 'package:board_buddy/l10n/l10n.dart';
 import 'package:board_buddy/shared/models/player_model.dart';
 import 'package:board_buddy/shared/widgets/game_widgets/player_card.dart';
 import 'package:board_buddy/shared/widgets/game_widgets/players_indicator.dart';
 import 'package:board_buddy/shared/widgets/ui/bottom_game_widget.dart';
 import 'package:board_buddy/shared/widgets/ui/custom_app_bar.dart';
 import 'package:board_buddy/shared/widgets/ui/modal_window_widget.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class SeaSaltPaperGame extends StatefulWidget {

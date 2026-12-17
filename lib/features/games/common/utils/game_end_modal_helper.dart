@@ -4,7 +4,7 @@ import 'package:board_buddy/features/games/thousand/widgets/game_end_thousand_mo
 import 'package:board_buddy/shared/models/player_model.dart';
 import 'package:board_buddy/shared/widgets/game_widgets/game_end_uno_modal_widget.dart';
 import 'package:board_buddy/shared/widgets/ui/add_player_dialog.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Helper class to show game end modals with unified logic
 /// Reduces code duplication across different game screens

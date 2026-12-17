@@ -1,5 +1,5 @@
 import 'package:board_buddy/config/theme/app_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// widget that represents a player indicator with a letter.
 class PlayerIndicator extends StatelessWidget {
