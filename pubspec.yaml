@@ -38,8 +38,8 @@ dependencies:
   upgrader: ^14.0.0
   material_ui: ^1.11.1
   cupertino_ui: ^1.1.7
-  not_static_icons: ^0.54.0
-  motor: ^1.1.0
+  not_static_icons: ^0.56.0
+  motor: ^2.0.0
 
 dev_dependencies:
   flutter_test:
