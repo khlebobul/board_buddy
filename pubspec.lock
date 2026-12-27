@@ -29,10 +29,10 @@ packages:
     dependency: transitive
     description:
       name: archive
-      sha256: "2fda90592c0afd219c5e285618a98da835cd10df38372666093d25dfe457a2d0"
+      sha256: "391f231752160a87b9952569cbc03a4001a7bd8782fa9429ea6c4bde077af9b9"
       url: "https://pub.dev"
     source: hosted
-    version: "4.7.1"
+    version: "4.8.3"
   args:
     dependency: transitive
     description:
@@ -319,10 +319,10 @@ packages:
     dependency: transitive
     description:
       name: flutter_rating_bar
-      sha256: d2af03469eac832c591a1eba47c91ecc871fe5708e69967073c043b2d775ed93
+      sha256: "93bf337db8458abffd1128012a3680988c0da0df6d60e38c2781a5758272e0fa"
       url: "https://pub.dev"
     source: hosted
-    version: "4.0.1"
+    version: "5.0.0"
   flutter_test:
     dependency: "direct dev"
     description: flutter
@@ -365,14 +365,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.3.2"
-  group_button:
-    dependency: transitive
-    description:
-      name: group_button
-      sha256: "0610fcf28ed122bfb4b410fce161a390f7f2531d55d1d65c5375982001415940"
-      url: "https://pub.dev"
-    source: hosted
-    version: "5.3.4"
   hooks:
     dependency: transitive
     description:
@@ -417,10 +409,10 @@ packages:
     dependency: transitive
     description:
       name: image
-      sha256: bc13f61f0f5cb77936e78ae5dae3800f442718dac5d2bc4654f03c239230ed0c
+      sha256: c2ea4b4c72d9d54359278cc843848c9b622fb82d0e596043b7ab6018490d56e5
       url: "https://pub.dev"
     source: hosted
-    version: "4.13.1"
+    version: "4.15.1"
   intl:
     dependency: "direct main"
     description:
@@ -585,10 +577,10 @@ packages:
     dependency: "direct main"
     description:
       name: not_static_icons
-      sha256: bd57f906847e526e4b484d808f956f049baae6eedba1842c7c802c769a110893
+      sha256: "9defaebbcce61ec880cf390ad024e6cc126dcaf347f0853c7562961470133f81"
       url: "https://pub.dev"
     source: hosted
-    version: "0.56.0"
+    version: "0.58.0"
   objective_c:
     dependency: transitive
     description:
@@ -681,10 +673,10 @@ packages:
     dependency: transitive
     description:
       name: petitparser
-      sha256: e26319313eacfffd9bd6050936e8f737348774320a1413df686c5568abfa14f8
+      sha256: c57b021ad4ce3cb6a3bb9b8d7dbd204b4d4326456c06557255dc11d454ed2db5
       url: "https://pub.dev"
     source: hosted
-    version: "7.3.0"
+    version: "7.4.0"
   platform:
     dependency: transitive
     description:
@@ -753,10 +745,10 @@ packages:
     dependency: "direct main"
     description:
       name: rate_my_app
-      sha256: f654bfb6651be16a443bf7fef25d4936871a3589c11658b16baebb6b008331eb
+      sha256: "272417ede416c3a5f21c11f6595d0efff363eb259b5f2df10fca44844516acc4"
       url: "https://pub.dev"
     source: hosted
-    version: "2.4.2"
+    version: "3.0.0"
   record_use:
     dependency: transitive
     description:
@@ -870,26 +862,26 @@ packages:
     dependency: "direct main"
     description:
       name: sqflite
-      sha256: "311c7c29259ff1e8b7f56c5a4bce7095360d28b8a70e16a6c5bb2a3909ad51d7"
+      sha256: bf2de447f90270654affca8ce75e17eee68bc3dfe333def75bf21b3cfd39d789
       url: "https://pub.dev"
     source: hosted
-    version: "2.4.7"
+    version: "2.4.8"
   sqflite_android:
     dependency: transitive
     description:
       name: sqflite_android
-      sha256: d170983377e8fb34bb69c7c7390011a2925c9d830554cc65b359e9d1209a1b6f
+      sha256: c88a6f704fef798d6dc963e2bb86615fc0880f09202e1fa905a3eda423c8a6ef
       url: "https://pub.dev"
     source: hosted
-    version: "2.4.7"
+    version: "2.4.8"
   sqflite_common:
     dependency: transitive
     description:
       name: sqflite_common
-      sha256: e0911e08f2acf12e55bbb411f8a79c2592fa8d27bbb5cd55163ecd80f7644162
+      sha256: ef817cad357aa0b58455367fe291b9aa1973d7141a9b2cc038461e40d0db6062
       url: "https://pub.dev"
     source: hosted
-    version: "2.5.18+1"
+    version: "2.5.19"
   sqflite_common_ffi:
     dependency: "direct dev"
     description:
@@ -918,10 +910,10 @@ packages:
     dependency: transitive
     description:
       name: sqlite3
-      sha256: "8efa54b108f59226dbbadde218c7949e87ebccbe29eb9fa69d3dede486cb1e7d"
+      sha256: "6739b101e64a0e7c882e64aae4bbba985a655a59cbb0fac7d67765e29ae35e24"
       url: "https://pub.dev"
     source: hosted
-    version: "3.9.3"
+    version: "3.9.4"
   stack_trace:
     dependency: transitive
     description:
@@ -966,34 +958,34 @@ packages:
     dependency: "direct main"
     description:
       name: talker
-      sha256: "749e3fe1a2605e7a62f00a014fdfa994a65dff74972f19d9424c01b5823108f3"
+      sha256: "0efb8a81f29d68ad17188c569adc17d0623f8901baa838b4d1e83f9d67dd5fb6"
       url: "https://pub.dev"
     source: hosted
-    version: "5.3.0"
+    version: "5.4.3"
   talker_bloc_logger:
     dependency: "direct main"
     description:
       name: talker_bloc_logger
-      sha256: "9c45cc5ff06c2d1e7353dadd5aba59ad8e4b4006ea4123d4fa13b87ada140b82"
+      sha256: "3be246f72fdd8d1704cd8ce29bdc6621a9384bf0f78907d2364930cb90c247ac"
       url: "https://pub.dev"
     source: hosted
-    version: "5.3.0"
+    version: "5.4.3"
   talker_flutter:
     dependency: "direct main"
     description:
       name: talker_flutter
-      sha256: e573365691cc3249d682e2a2e0de535aabb4f164500d002612f3cf2e63b4c9cb
+      sha256: a53e46b989ee6bd4c051a878b484f75c799cf8b1832f87a06522fa887d281a5f
       url: "https://pub.dev"
     source: hosted
-    version: "5.3.0"
+    version: "5.4.3"
   talker_logger:
     dependency: transitive
     description:
       name: talker_logger
-      sha256: "1317a1358b41d20ccb0b87e26be3cf1bbb4d4d215d4cc22e2068599d9292fe67"
+      sha256: bed90fad7cb948bd5e68984f08b6b5505ff36311bb7833c8b9fd1376e4041da3
       url: "https://pub.dev"
     source: hosted
-    version: "5.3.0"
+    version: "5.4.3"
   term_glyph:
     dependency: transitive
     description:
@@ -1206,10 +1198,10 @@ packages:
     dependency: transitive
     description:
       name: xml
-      sha256: e50aca797a31e0cc84de6fad87088c28adc6ea9f0cc41528c4218024e2253f59
+      sha256: cf6694fa75b6b9c360a29240471fd6395ce4516fec8fc9666fed7ab9918ee32b
       url: "https://pub.dev"
     source: hosted
-    version: "7.2.0"
+    version: "7.4.0"
   yaml:
     dependency: transitive
     description:

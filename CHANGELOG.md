@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.4.5]
+
+### Technical updates
+- Updated the libraries used to save games (`sqflite` 2.4.8) and request app reviews (`rate_my_app` 3.0.0).
+- Updated Talker packages to 5.4.3 and `not_static_icons` to 0.58.0.
+- Updated the screenshot editor’s Radix UI packages, Lucide, TypeScript, Playwright and `html-to-image`.
+- Bumped the app version to 1.4.5 (build 43), including iOS project settings.
+
 ## [1.4.4]
 
 ### Improvements
