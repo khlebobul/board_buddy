@@ -3020,6 +3020,30 @@ abstract class S {
   /// **'sea salt & paper® is a trademark of studio bombyx. designed by bruno cathala and théo rivière.'**
   String get seaSaltPaperTrademarkNotice;
 
+  /// No description provided for @seaSaltPaperShells.
+  ///
+  /// In en, this message translates to:
+  /// **'shells'**
+  String get seaSaltPaperShells;
+
+  /// No description provided for @seaSaltPaperOctopuses.
+  ///
+  /// In en, this message translates to:
+  /// **'octopuses'**
+  String get seaSaltPaperOctopuses;
+
+  /// No description provided for @seaSaltPaperPenguins.
+  ///
+  /// In en, this message translates to:
+  /// **'penguins'**
+  String get seaSaltPaperPenguins;
+
+  /// No description provided for @seaSaltPaperSailors.
+  ///
+  /// In en, this message translates to:
+  /// **'sailors'**
+  String get seaSaltPaperSailors;
+
   /// No description provided for @collection.
   ///
   /// In en, this message translates to:

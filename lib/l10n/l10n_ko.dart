@@ -1558,6 +1558,18 @@ class SKo extends S {
       'sea salt & paper®는 studio bombyx의 상표입니다. bruno cathala와 théo rivière가 디자인했습니다.';
 
   @override
+  String get seaSaltPaperShells => '조개';
+
+  @override
+  String get seaSaltPaperOctopuses => '문어';
+
+  @override
+  String get seaSaltPaperPenguins => '펭귄';
+
+  @override
+  String get seaSaltPaperSailors => '선원';
+
+  @override
   String get collection => '컬렉션';
 
   @override

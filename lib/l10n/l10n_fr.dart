@@ -1692,6 +1692,18 @@ class SFr extends S {
       'sea salt & paper® est une marque de studio bombyx. conçu par bruno cathala et théo rivière.';
 
   @override
+  String get seaSaltPaperShells => 'coquillages';
+
+  @override
+  String get seaSaltPaperOctopuses => 'pieuvres';
+
+  @override
+  String get seaSaltPaperPenguins => 'pingouins';
+
+  @override
+  String get seaSaltPaperSailors => 'marins';
+
+  @override
   String get collection => 'collection';
 
   @override

@@ -1537,6 +1537,18 @@ class SJa extends S {
       'sea salt & paper®はstudio bombyxの商標です。デザイン：bruno cathalaとthéo rivière。';
 
   @override
+  String get seaSaltPaperShells => '貝殻';
+
+  @override
+  String get seaSaltPaperOctopuses => 'タコ';
+
+  @override
+  String get seaSaltPaperPenguins => 'ペンギン';
+
+  @override
+  String get seaSaltPaperSailors => '水夫';
+
+  @override
   String get collection => 'コレクション';
 
   @override

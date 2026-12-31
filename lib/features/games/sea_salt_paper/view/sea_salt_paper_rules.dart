@@ -16,7 +16,7 @@ class SeaSaltPaperRulesScreen extends StatelessWidget {
       appBar: CustomAppBar(
         leftButtonText: S.of(context).back,
         onLeftButtonPressed: () => Navigator.pop(context),
-        rightButtonText: GameNames.seaSaltPaper,
+        rightButtonText: S.of(context).seaSaltPaper,
         onRightButtonPressed: () {},
       ),
       body: SafeArea(

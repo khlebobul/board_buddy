@@ -202,15 +202,6 @@ class CatanCardsPoints {
   static const largestArmy = '2';
 }
 
-class SeaSaltPaperCollectionPoints {
-  static const collections = [
-    (name: 'shells', points: [0, 2, 4, 6, 8, 10]),
-    (name: 'octopuses', points: [0, 3, 6, 9, 12]),
-    (name: 'penguins', points: [1, 3, 5]),
-    (name: 'sailors', points: [0, 5]),
-  ];
-}
-
 class GameNames {
   static const uno = 'uno';
   static const dos = 'dos';
@@ -219,6 +210,5 @@ class GameNames {
   static const unoFlip = 'uno flip';
   static const munchkin = 'munchkin';
   static const catan = 'catan';
-  static const seaSaltPaper = 'sea salt & paper';
   static const unoZero = 'uno zero';
 }

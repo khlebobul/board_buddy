@@ -1694,6 +1694,18 @@ class SIt extends S {
       'sea salt & paper® è un marchio di studio bombyx. progettato da bruno cathala e théo rivière.';
 
   @override
+  String get seaSaltPaperShells => 'conchiglie';
+
+  @override
+  String get seaSaltPaperOctopuses => 'polpi';
+
+  @override
+  String get seaSaltPaperPenguins => 'pinguini';
+
+  @override
+  String get seaSaltPaperSailors => 'marinai';
+
+  @override
   String get collection => 'collezione';
 
   @override

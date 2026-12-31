@@ -1678,6 +1678,18 @@ class SEn extends S {
       'sea salt & paper® is a trademark of studio bombyx. designed by bruno cathala and théo rivière.';
 
   @override
+  String get seaSaltPaperShells => 'shells';
+
+  @override
+  String get seaSaltPaperOctopuses => 'octopuses';
+
+  @override
+  String get seaSaltPaperPenguins => 'penguins';
+
+  @override
+  String get seaSaltPaperSailors => 'sailors';
+
+  @override
   String get collection => 'collection';
 
   @override

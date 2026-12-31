@@ -1502,6 +1502,18 @@ class SZh extends S {
       'Sea Salt & Paper® 是 Studio Bombyx 的商标。由 Bruno Cathala 和 Théo Rivière 设计。';
 
   @override
+  String get seaSaltPaperShells => '贝壳';
+
+  @override
+  String get seaSaltPaperOctopuses => '章鱼';
+
+  @override
+  String get seaSaltPaperPenguins => '企鹅';
+
+  @override
+  String get seaSaltPaperSailors => '水手';
+
+  @override
   String get collection => '收藏';
 
   @override

@@ -21,7 +21,7 @@ class RulesScreen extends StatelessWidget {
       ('06 - ${GameNames.munchkin}', '/munchkinRules'),
       ('07 - 1000', '/thousandRules'),
       ('08 - ${GameNames.catan}', '/catanRules'),
-      ('09 - ${GameNames.seaSaltPaper}', '/seaSaltPaperRules'),
+      ('09 - ${S.of(context).seaSaltPaper}', '/seaSaltPaperRules'),
       ('10 - ${GameNames.unoZero}', '/unoZeroRules'),
     ];
 
