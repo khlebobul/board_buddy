@@ -1665,7 +1665,7 @@ class SFr extends S {
 
   @override
   String get seaSaltPaperScoringCollections =>
-      'les collections (coquillages, pingouins, pieuvres) rapportent plus avec plus de cartes.';
+      'les collections (coquillages, manchots, pieuvres) rapportent plus avec plus de cartes.';
 
   @override
   String get seaSaltPaperScoringColorMajority =>
@@ -1690,6 +1690,18 @@ class SFr extends S {
   @override
   String get seaSaltPaperTrademarkNotice =>
       'sea salt & paper® est une marque de studio bombyx. conçu par bruno cathala et théo rivière.';
+
+  @override
+  String get seaSaltPaperShells => 'coquillages';
+
+  @override
+  String get seaSaltPaperOctopuses => 'pieuvres';
+
+  @override
+  String get seaSaltPaperPenguins => 'manchots';
+
+  @override
+  String get seaSaltPaperSailors => 'marins';
 
   @override
   String get collection => 'collection';

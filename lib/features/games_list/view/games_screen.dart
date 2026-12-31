@@ -22,7 +22,7 @@ class GamesScreen extends StatelessWidget {
       ('06 - ${GameNames.munchkin}', '/munchkinStartGame'),
       ('07 - 1000', '/thousandStartGame'),
       ('08 - ${GameNames.catan}', '/catanStartGame'),
-      ('09 - ${GameNames.seaSaltPaper}', '/seaSaltPaperStartGame'),
+      ('09 - ${S.of(context).seaSaltPaper}', '/seaSaltPaperStartGame'),
       ('10 - ${GameNames.unoZero}', '/unoZeroStartGame'),
     ];
 

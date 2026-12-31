@@ -1,4 +1,3 @@
-import 'package:board_buddy/config/constants/app_constants.dart';
 import 'package:board_buddy/config/theme/app_theme.dart';
 import 'package:board_buddy/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
@@ -15,6 +14,13 @@ class CollectionDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = UIThemes.of(context);
+    final strings = S.of(context);
+    final collections = [
+      (name: strings.seaSaltPaperShells, points: const [0, 2, 4, 6, 8, 10]),
+      (name: strings.seaSaltPaperOctopuses, points: const [0, 3, 6, 9, 12]),
+      (name: strings.seaSaltPaperPenguins, points: const [1, 3, 5]),
+      (name: strings.seaSaltPaperSailors, points: const [0, 5]),
+    ];
 
     return AlertDialog(
       backgroundColor: theme.fgColor,
@@ -23,7 +29,7 @@ class CollectionDialog extends StatelessWidget {
         side: BorderSide(color: theme.borderColor),
       ),
       title: Text(
-        S.of(context).collection,
+        strings.collection,
         style: theme.display2.copyWith(color: theme.textColor),
         textAlign: TextAlign.center,
       ),
@@ -31,7 +37,7 @@ class CollectionDialog extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: SeaSaltPaperCollectionPoints.collections.map((collection) {
+          children: collections.map((collection) {
             return Padding(
               padding: const EdgeInsets.only(bottom: 12),
               child: _CollectionRow(

@@ -1685,6 +1685,18 @@ class SDe extends S {
       'sea salt & paper® ist eine marke von studio bombyx. design von bruno cathala und théo rivière.';
 
   @override
+  String get seaSaltPaperShells => 'muscheln';
+
+  @override
+  String get seaSaltPaperOctopuses => 'kraken';
+
+  @override
+  String get seaSaltPaperPenguins => 'pinguine';
+
+  @override
+  String get seaSaltPaperSailors => 'matrosen';
+
+  @override
   String get collection => 'sammlung';
 
   @override

@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.4.6]
+
+### Improvements
+- Localized all four Sea Salt & Paper collection names across all ten supported languages.
+- Fixed the Chinese and Japanese game titles in the game and rules lists, on the setup screen and in the rules.
+
+### Technical updates
+- Bumped the app version to 1.4.6 (build 44) for Android and iOS.
+
 ## [1.4.5]
 
 ### Technical updates

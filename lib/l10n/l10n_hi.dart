@@ -1679,6 +1679,18 @@ class SHi extends S {
       'sea salt & paper® studio bombyx का एक ट्रेडमार्क है। bruno cathala और théo rivière द्वारा डिज़ाइन किया गया।';
 
   @override
+  String get seaSaltPaperShells => 'शंख';
+
+  @override
+  String get seaSaltPaperOctopuses => 'ऑक्टोपस';
+
+  @override
+  String get seaSaltPaperPenguins => 'पेंगुइन';
+
+  @override
+  String get seaSaltPaperSailors => 'नाविक';
+
+  @override
   String get collection => 'संग्रह';
 
   @override

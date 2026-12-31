@@ -1687,6 +1687,18 @@ class SRu extends S {
       'sea salt & paper® является торговой маркой studio bombyx. дизайнеры: bruno cathala и théo rivière.';
 
   @override
+  String get seaSaltPaperShells => 'ракушки';
+
+  @override
+  String get seaSaltPaperOctopuses => 'осьминоги';
+
+  @override
+  String get seaSaltPaperPenguins => 'пингвины';
+
+  @override
+  String get seaSaltPaperSailors => 'матросы';
+
+  @override
   String get collection => 'коллекция';
 
   @override
