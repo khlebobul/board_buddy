@@ -1665,7 +1665,7 @@ class SFr extends S {
 
   @override
   String get seaSaltPaperScoringCollections =>
-      'les collections (coquillages, pingouins, pieuvres) rapportent plus avec plus de cartes.';
+      'les collections (coquillages, manchots, pieuvres) rapportent plus avec plus de cartes.';
 
   @override
   String get seaSaltPaperScoringColorMajority =>
@@ -1698,7 +1698,7 @@ class SFr extends S {
   String get seaSaltPaperOctopuses => 'pieuvres';
 
   @override
-  String get seaSaltPaperPenguins => 'pingouins';
+  String get seaSaltPaperPenguins => 'manchots';
 
   @override
   String get seaSaltPaperSailors => 'marins';
